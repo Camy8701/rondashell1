@@ -14,4 +14,6 @@ Open:
 
 ## Vercel
 
-`vercel.json` redirects `/` to the original project path and rewrites all requests to `readymag.website`, so the deployed version uses the live upstream site instead of serving a broken local `index.html`.
+`vercel.json` redirects `/` to the original project path and rewrites all requests to the serverless proxy in `api/proxy/[[...path]].js`.
+
+That proxy fetches `readymag.website` on each request, so the deployed version mirrors the live upstream site instead of serving a broken static shell.

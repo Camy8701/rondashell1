@@ -9,12 +9,8 @@
   ],
   "rewrites": [
     {
-      "source": "/u2482663614/5868081/:path*",
-      "destination": "https://readymag.website/u2482663614/5868081/:path*"
-    },
-    {
       "source": "/:path*",
-      "destination": "https://readymag.website/:path*"
+      "destination": "/api/proxy/:path*"
     }
   ]
 }
