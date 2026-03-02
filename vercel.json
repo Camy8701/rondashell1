@@ -9,8 +9,12 @@
   ],
   "rewrites": [
     {
-      "source": "/:path*",
-      "destination": "/api/proxy/:path*"
+      "source": "/u2482663614/5868081",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/u2482663614/5868081/:path*",
+      "destination": "/index.html"
     }
   ]
 }

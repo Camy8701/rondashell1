@@ -1,11 +1,11 @@
 # rondashell1
 
-Exact proxy for the Readymag project.
+Static recreation of the Readymag project.
 
 ## Local
 
 ```bash
-node server.js
+python3 -m http.server 2080
 ```
 
 Open:
@@ -14,6 +14,4 @@ Open:
 
 ## Vercel
 
-`vercel.json` redirects `/` to the original project path and rewrites all requests to the serverless proxy in `api/proxy/[[...path]].js`.
-
-That proxy fetches `readymag.website` on each request, so the deployed version mirrors the live upstream site instead of serving a broken static shell.
+`vercel.json` redirects `/` to the original project path and rewrites that project path back to `/index.html`, so the static build works both at the root and at the original Readymag-style URL.

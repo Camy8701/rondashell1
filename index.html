@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ronda - Digital AI Design Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+      color: #0E0E0E;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .page {
+      padding: 0 20px;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      padding: 24px 0 20px;
+    }
+
+    nav .nav-inner {
+      padding: 0 30px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    nav .nav-link {
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+      color: #0E0E0E;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    nav .nav-link:hover {
+      opacity: 0.6;
+    }
+
+    nav .nav-logo {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #0E0E0E;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 20px 10px 0;
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+      padding: 0 10px;
+    }
+
+    .hero-heading {
+      font-size: clamp(80px, 10vw, 140px);
+      font-weight: 500;
+      letter-spacing: -3px;
+      line-height: 0.92;
+      color: #0E0E0E;
+    }
+
+    .hero-right-top {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-desc {
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 400;
+      line-height: 1.4;
+      color: #0E0E0E;
+      text-transform: capitalize;
+    }
+
+    .hero-img-sunglasses {
+      height: clamp(500px, 55vw, 800px);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .hero-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .hero-img-flowers {
+      height: clamp(300px, 35vw, 500px);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .hero-img-grid-bl {
+      height: clamp(300px, 35vw, 500px);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .hero-img-grid-br {
+      height: clamp(300px, 35vw, 500px);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    /* ─── ABOUT SECTION ─── */
+    .about {
+      background: rgb(179, 133, 69);
+      border-radius: 24px;
+      margin-top: 20px;
+      padding: clamp(40px, 6vw, 80px);
+      position: relative;
+      min-height: 800px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .about-heading {
+      font-size: clamp(50px, 7vw, 80px);
+      font-weight: 500;
+      letter-spacing: -2px;
+      color: #fff;
+      margin-bottom: 50px;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      flex: 1;
+    }
+
+    .about-text p {
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 400;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: capitalize;
+      margin-bottom: 50px;
+    }
+
+    .about-photo {
+      width: 100%;
+      max-width: 420px;
+      height: 460px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-left: auto;
+    }
+
+    .about-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: auto;
+      padding-top: 60px;
+    }
+
+    .about-label {
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: capitalize;
+      margin-bottom: 20px;
+    }
+
+    .about-list-item {
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: capitalize;
+      line-height: 1.8;
+    }
+
+    .about-award-name {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: capitalize;
+      line-height: 1.4;
+    }
+
+    .about-award-desc {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: capitalize;
+      line-height: 1.4;
+      margin-bottom: 16px;
+    }
+
+    /* ─── TRANSITION / DESIGNING FUTURE ─── */
+    .transition-section {
+      margin-top: 20px;
+      height: clamp(340px, 40vw, 520px);
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: clamp(40px, 6vw, 80px);
+    }
+
+    .transition-section img {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .transition-heading {
+      font-size: clamp(60px, 9vw, 130px);
+      font-weight: 600;
+      letter-spacing: -3px;
+      line-height: 0.95;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+      max-width: 80%;
+    }
+
+    /* ─── SERVICE SECTION ─── */
+    .service {
+      background: rgb(204, 72, 36);
+      border-radius: 24px;
+      margin-top: 20px;
+      padding: clamp(40px, 6vw, 80px);
+      min-height: 800px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-heading {
+      font-size: clamp(50px, 7vw, 80px);
+      font-weight: 500;
+      letter-spacing: -2px;
+      color: #fff;
+      margin-bottom: 40px;
+    }
+
+    .service-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      flex: 1;
+    }
+
+    .service-sub {
+      font-size: 20px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.7);
+      text-transform: capitalize;
+      margin-bottom: 24px;
+    }
+
+    .service-text {
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 400;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: capitalize;
+    }
+
+    .service-text p {
+      margin-bottom: 24px;
+    }
+
+    .service-video-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .service-video {
+      width: 100%;
+      height: clamp(200px, 25vw, 340px);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #333;
+    }
+
+    .service-video img {
+      position: absolute;
+      inset: 0;
+    }
+
+    .service-video-play {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      padding: 10px 24px;
+      border-radius: 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .service-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-top: 50px;
+    }
+
+    .service-wedo-label {
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: capitalize;
+      margin-bottom: 20px;
+    }
+
+    .service-wedo-item {
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: capitalize;
+      line-height: 1.8;
+    }
+
+    .service-cta {
+      font-size: 18px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.7);
+      font-style: italic;
+      align-self: end;
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    /* ─── PROJECTS ─── */
+    .projects-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .projects-left {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .projects-btn {
+      background: rgb(204, 72, 36);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 60px;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .projects-btn:hover {
+      opacity: 0.9;
+    }
+
+    .projects-btn-text {
+      font-size: clamp(40px, 5vw, 70px);
+      font-weight: 500;
+      letter-spacing: -1px;
+      color: #fff;
+    }
+
+    .projects-left-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .projects-left-grid .gallery-item {
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .projects-right-img {
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    /* ─── GALLERY GRID (bottom row: 4 equal) ─── */
+    .gallery-bottom {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .gallery-bottom .gallery-item {
+      border-radius: 20px;
+      overflow: hidden;
+      height: clamp(200px, 26vw, 380px);
+    }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      background: rgb(14, 14, 14);
+      border-radius: 24px;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      padding: clamp(40px, 6vw, 80px);
+      min-height: 700px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-message {
+      font-size: clamp(36px, 5.5vw, 80px);
+      font-weight: 500;
+      letter-spacing: -2px;
+      line-height: 1.1;
+      color: #fff;
+      max-width: 80%;
+      margin-bottom: auto;
+    }
+
+    .footer-middle {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 80px;
+      margin-bottom: 80px;
+    }
+
+    .footer-talk-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: rgb(204, 72, 36);
+      color: #fff;
+      font-size: clamp(36px, 5vw, 70px);
+      font-weight: 500;
+      letter-spacing: -1px;
+      padding: 30px 60px;
+      border-radius: 100px;
+      transition: opacity 0.3s;
+    }
+
+    .footer-talk-btn:hover {
+      opacity: 0.85;
+    }
+
+    .footer-talk-arrow {
+      font-size: clamp(30px, 4vw, 50px);
+    }
+
+    .footer-social-label {
+      font-size: 18px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: capitalize;
+      margin-bottom: 20px;
+    }
+
+    .footer-social-link {
+      display: block;
+      font-size: 20px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.8);
+      text-transform: capitalize;
+      line-height: 1.8;
+      transition: opacity 0.3s;
+    }
+
+    .footer-social-link:hover {
+      opacity: 0.6;
+    }
+
+    .footer-brand {
+      font-size: clamp(60px, 12vw, 180px);
+      font-weight: 700;
+      letter-spacing: -4px;
+      line-height: 1;
+      color: #fff;
+      margin-bottom: 30px;
+    }
+
+    .footer-copy {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .footer-copy a {
+      color: rgb(204, 72, 36);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-copy a:hover {
+      opacity: 0.7;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .hero-heading {
+        font-size: 52px;
+      }
+
+      .hero-top {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-images {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-col-left {
+        padding-top: 0;
+      }
+
+      .about {
+        min-height: auto;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+
+      .about-photo {
+        margin-left: 0;
+        height: 300px;
+      }
+
+      .about-bottom {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .service {
+        min-height: auto;
+      }
+
+      .service-content {
+        grid-template-columns: 1fr;
+      }
+
+      .service-bottom {
+        grid-template-columns: 1fr;
+      }
+
+      .projects-section {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-bottom {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer {
+        min-height: auto;
+      }
+
+      .footer-middle {
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      .footer-talk-btn {
+        padding: 20px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#works" class="nav-link">Works</a>
+      <a href="#" class="nav-logo">RONDA</a>
+      <a href="mailto:user@domain.ext" class="nav-link">Contact</a>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-top">
+        <h1 class="hero-heading">Digital AI<br>Design<br>Studio</h1>
+        <div class="hero-right-top">
+          <p class="hero-desc">We Are A London-Based AI Design Studio Blending Creativity, Technology, And Strategy To Build Intelligent Experiences That Move People And Businesses</p>
+          <div class="hero-img-sunglasses"><img src="/images/hero-right.webp" alt="Woman with gold sunglasses"></div>
+        </div>
+      </div>
+
+      <div class="hero-row-2">
+        <div class="hero-img-flowers"><img src="/images/hero-left.webp" alt="Flowers on red background"></div>
+        <div class="hero-img-grid-br"><img src="/images/grid-br.webp" alt="Flower petals face"></div>
+      </div>
+      <div class="hero-row-2">
+        <div class="hero-img-grid-bl"><img src="/images/grid-bl.webp" alt="Blurry woman"></div>
+        <div class="hero-img-grid-bl"><img src="/images/grid-br.webp" alt="Flower face"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about">
+      <h2 class="about-heading">About</h2>
+      <div class="about-content">
+        <div class="about-text">
+          <p>At The Heart Of London's Creative And Tech Scene, We Bring Together Designers, Researchers, And AI Specialists To Explore What's Possible When Human Imagination Meets Machine Intelligence.</p>
+          <p>We Believe In Design That's Purposeful, Ethical, And Future-Ready. From Brand Identity To Digital Products, We Harness AI Not As A Gimmick—But As A Tool To Unlock New Ways Of Thinking, Creating, And Solving.</p>
+        </div>
+        <div class="about-photo"><img src="/images/about-photo.webp" alt="Team photo"></div>
+      </div>
+      <div class="about-bottom">
+        <div>
+          <div class="about-label">Awards</div>
+          <div class="about-award-name">Red Dot —</div>
+          <div class="about-award-desc">Communication Design (2025)</div>
+          <div class="about-award-name">Fast Company —</div>
+          <div class="about-award-desc">Innovation By Design (2025)</div>
+          <div class="about-award-name">Awador —</div>
+          <div class="about-award-desc">AI Best Design (2024)</div>
+        </div>
+        <div>
+          <div class="about-label">Clients</div>
+          <div class="about-list-item">Vibeoo</div>
+          <div class="about-list-item">NewWeb</div>
+          <div class="about-list-item">Studio4</div>
+          <div class="about-list-item">Pixxxw</div>
+          <div class="about-list-item">Nurraa</div>
+          <div class="about-list-item">Branko</div>
+          <div class="about-list-item">Nera-Ai</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSITION -->
+    <section class="transition-section">
+      <img src="/images/service-bg.webp" alt="Nature background">
+      <h2 class="transition-heading">Designing the Future with AI.</h2>
+    </section>
+
+    <!-- SERVICE -->
+    <section class="service">
+      <h2 class="service-heading">Service</h2>
+      <div class="service-content">
+        <div class="service-text">
+          <div class="service-sub">Design, Reinvented By AI</div>
+          <p>We're An AI-First Design Studio Redefining What Modern Creativity Looks Like. Our Tools Think With Us, Not For Us — Accelerating Imagination, Elevating Execution, And Opening Creative Possibilities That Traditional Workflows Can't Reach.</p>
+          <p>By Blending Human Intuition With Intelligent Algorithms, We Transform Bold Ideas Into Living Digital Experiences That Feel Dynamic, Intentional, And Unmistakably Original. Every Project Becomes A Collaboration Between Visionary Design Thinking And Cutting-Edge Technology, Resulting In Work That's Faster, Smarter, And Crafted With Purpose.</p>
+        </div>
+        <div class="service-video-wrap">
+          <div class="service-video">
+            <img src="/images/service-bg.webp" alt="Video placeholder">
+            <button class="service-video-play">Pause</button>
+          </div>
+        </div>
+      </div>
+      <div class="service-bottom">
+        <div>
+          <div class="service-wedo-label">We Do</div>
+          <div class="service-wedo-item">AI Image Generation</div>
+          <div class="service-wedo-item">Brand Identity Design</div>
+          <div class="service-wedo-item">Web & UI Design</div>
+          <div class="service-wedo-item">Packaging Design</div>
+          <div class="service-wedo-item">Creative Direction</div>
+          <div class="service-wedo-item">Visual Content Creation</div>
+        </div>
+        <div class="service-cta">Let's Create The Future Of Design — Together With AI.</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="works">
+      <div class="projects-section">
+        <div class="projects-left">
+          <a href="#" class="projects-btn">
+            <span class="projects-btn-text">All Projects</span>
+          </a>
+          <div class="projects-left-grid">
+            <div class="gallery-item"><img src="/images/gallery-1.webp" alt="Green sunglasses"></div>
+            <div class="gallery-item"><img src="/images/gallery-2.webp" alt="Flower face"></div>
+            <div class="gallery-item" style="grid-column: 2; grid-row: 2;"><img src="/images/gallery-3.webp" alt="Golden flowers"></div>
+          </div>
+        </div>
+        <div class="projects-right-img"><img src="/images/project-large.webp" alt="Red hat fashion"></div>
+      </div>
+
+      <div class="gallery-bottom">
+        <div class="gallery-item"><img src="/images/gallery-5.webp" alt="Yellow sunglasses woman"></div>
+        <div class="gallery-item"><img src="/images/gallery-6.webp" alt="Flowers sunset"></div>
+        <div class="gallery-item"><img src="/images/gallery-7.webp" alt="Croissant"></div>
+        <div class="gallery-item"><img src="/images/gallery-4.webp" alt="Blue chair"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <h2 class="footer-message">Currently we are open to new opportunities and projects. Feel free to reach out.</h2>
+
+      <div class="footer-middle">
+        <a href="mailto:user@domain.ext" class="footer-talk-btn">
+          Let`s Talk <span class="footer-talk-arrow">↗</span>
+        </a>
+        <div>
+          <div class="footer-social-label">Social</div>
+          <a href="https://instagram.com" class="footer-social-link" target="_blank">Instagram</a>
+          <a href="https://dribbble.com" class="footer-social-link" target="_blank">Dribbble</a>
+          <a href="https://behance.net" class="footer-social-link" target="_blank">Behance</a>
+          <a href="https://savee.com" class="footer-social-link" target="_blank">Savee</a>
+        </div>
+      </div>
+
+      <div class="footer-brand">RONDA STUDIO</div>
+      <div class="footer-copy">@2026 Made for <a href="#">Readymag</a></div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
