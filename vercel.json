@@ -1,0 +1,20 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/u2482663614/5868081/?ref=minimal.gallery",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/u2482663614/5868081/:path*",
+      "destination": "https://readymag.website/u2482663614/5868081/:path*"
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://readymag.website/:path*"
+    }
+  ]
+}
