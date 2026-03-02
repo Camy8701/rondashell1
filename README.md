@@ -14,4 +14,6 @@ Open:
 
 ## Vercel
 
-`vercel.json` redirects `/` to the original project path and rewrites that project path back to `/index.html`, so the static build works both at the root and at the original Readymag-style URL.
+`vercel.json` redirects `/` to the original project path.
+
+The repo also includes a real static file at `u2482663614/5868081/index.html`, so Vercel can serve the Readymag-style URL directly without relying on rewrites.
